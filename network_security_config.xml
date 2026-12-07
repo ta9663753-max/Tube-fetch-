@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TubeFetch talks to a Flask server the user runs and addresses by hand (usually a plain-HTTP
+     LAN IP such as http://192.168.1.20:5000). Android's network security config cannot allow
+     cleartext for "private IP ranges" only, so cleartext has to stay enabled app-wide. This is
+     the one place that controls it; everything else the app fetches (thumbnails) is HTTPS. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
